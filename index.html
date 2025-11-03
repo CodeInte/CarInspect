@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sverige Begagnad Bil Checklista & Rating</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #004d99;
+            text-align: center;
+            border-bottom: 3px solid #004d99;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h3 {
+            color: #007bff;
+            margin-top: 25px;
+            padding-left: 10px;
+            border-left: 4px solid #007bff;
+        }
+        .checklist-item {
+            background: #e9f5ff;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+        }
+        .checklist-item label {
+            flex-grow: 1;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+        .checklist-item input[type="checkbox"] {
+            transform: scale(1.5);
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        #result-section {
+            margin-top: 30px;
+            padding: 20px;
+            border-top: 2px solid #ccc;
+            text-align: center;
+        }
+        #car-rating {
+            font-size: 3em;
+            font-weight: bold;
+            color: #28a745;
+            margin: 10px 0;
+        }
+        #rating-text {
+            font-size: 1.2em;
+            color: #6c757d;
+        }
+        .rating-1 { color: #dc3545; } /* Red */
+        .rating-2 { color: #fd7e14; } /* Orange */
+        .rating-3 { color: #ffc107; } /* Yellow */
+        .rating-4 { color: #17a2b8; } /* Light Blue */
+        .rating-5 { color: #28a745; } /* Green */
+        .button {
+            background-color: #004d99;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+        .button:hover {
+            background-color: #003366;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🇸🇪 Begagnad Bensinbil Checklista</h1>
+    <p>Bocka i de punkter som är OK. Klicka på "Beräkna Skick" för att få en rating.</p>
+
+    <form id="car-checklist">
+        <h3>1. Dokumentation & Verifiering (Viktiga Svenska Punkter)</h3>
+        <div class="checklist-item">
+            <input type="checkbox" id="check1" value="5">
+            <label for="check1">Transportstyrelsen: Besiktningstid, fordonsskatt och ägarhistorik är korrekt.</label>
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="check2" value="10">
+            <label for="check2">Kronofogden: Kontrollerat och bekräftat att bilen INTE har skulder (Mycket viktigt!).</label>
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="check3" value="5">
+            <label for="check3">Servicebok/Historik: Komplett och bekräftad att Kamrem är bytt enligt intervall (om relevant).</label>
+        </div>
+
+        <h3>2. Kaross, Hjul & Chassi (Rust och Yttre Skick)</h3>
+        <div class="checklist-item">
+            <input type="checkbox" id="check4" value="5">
+            <label for="check4">Kaross: Inga stora bucklor, repor eller färgskillnader (indikerar ej större krockskador).</label>
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="check5" value="10">
+            <label for="check5">Rost: Inga allvarliga rostangrepp på bärande delar, dörrkanter, eller hjulhus (p.g.a. vägsalt).</label>
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="check6" value="5">
+            <label for="check6">Vindruta: Inga stenskott eller sprickor som kräver omedelbart byte.</label>
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="check7" value="5">
+            <label for="check7">Däck: Både sommar- och vinterdäck ingår och har lagligt mönsterdjup.</label>
+        </div>
+
+        <h3>3. Motor & Mekanik (Bensinbil)</h3>
+        <div class="checklist-item">
+            <input type="checkbox" id="check8" value="10">
+            <label for="check8">Kallstart: Startar snabbt utan tvekan, inga konstiga ljud eller överdriven rök.</label>
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="check9" value="5">
+            <label for="check9">Vätskor: Ingen oljefilm i kylarvätskan, och ingen vit/gulaktig sörja under oljelocket.</label>
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="check10" value="5">
+            <label for="check10">Bromsar: Fast pedal och bilen drar inte snett vid inbromsning.</label>
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="check11" value="5">
+            <label for="check11">Motorvärmare: Fungerar korrekt (viktigt under svensk vinter).</label>
+        </div>
+
+        <h3>4. Interiör & Provkörning</h3>
+        <div class="checklist-item">
+            <input type="checkbox" id="check12" value="5">
+            <label for="check12">Interiör: All elektronik (AC, sätesvärme, fönsterhissar, lampor) fungerar som de ska.</label>
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="check13" value="5">
+            <label for="check13">Körning: Växlar smidigt (manuell/automat) och ingen vibration i ratten vid landsvägsfart.</label>
+        </div>
+        <div class="checklist-item">
+            <input type="checkbox" id="check14" value="5">
+            <label for="check14">Säkerhet: Varningstriangel finns och alla bilbälten fungerar korrekt.</label>
+        </div>
+        
+        <button type="button" class="button" onclick="calculateRating()">Beräkna Skick</button>
+    </form>
+
+    <div id="result-section">
+        <h2>Resultat & Skickbetyg</h2>
+        <div id="car-rating" class="rating-1">N/A</div>
+        <p id="rating-text">Markera punkterna ovan och klicka på knappen.</p>
+    </div>
+</div>
+
+<script>
+    function calculateRating() {
+        const checklist = document.getElementById('car-checklist');
+        const items = checklist.querySelectorAll('input[type="checkbox"]');
+        let totalScore = 0;
+        let maxScore = 0;
+        let checkedCount = 0;
+
+        items.forEach(item => {
+            const itemValue = parseInt(item.value);
+            maxScore += itemValue;
+
+            if (item.checked) {
+                totalScore += itemValue;
+                checkedCount++;
+            }
+        });
+
+        // 1. Calculate the percentage score
+        const scorePercentage = (totalScore / maxScore) * 100;
+        
+        // 2. Map the percentage to a 1-5 scale (using if-else logic)
+        let rating = 1;
+        let ratingText = "";
+        let ratingClass = "rating-1";
+
+        if (scorePercentage >= 90 && checkedCount === items.length) {
+            rating = 5;
+            ratingText = "Utmärkt skick! Bilen är i toppform och verkar ha skötts mycket väl.";
+            ratingClass = "rating-5";
+        } else if (scorePercentage >= 80) {
+            rating = 4;
+            ratingText = "Mycket gott skick. Få eller inga allvarliga brister noterade.";
+            ratingClass = "rating-4";
+        } else if (scorePercentage >= 60) {
+            rating = 3;
+            ratingText = "Godkänt skick. Viss kosmetisk eller mindre mekanisk uppmärksamhet kan krävas.";
+            ratingClass = "rating-3";
+        } else if (scorePercentage >= 40) {
+            rating = 2;
+            ratingText = "Tveksamt skick. Större brister noterade, köp endast med plan för reparationer.";
+            ratingClass = "rating-2";
+        } else {
+            rating = 1;
+            ratingText = "Dåligt skick. Undvik köp om du inte är mekaniskt kunnig eller har ett mycket lågt pris.";
+            ratingClass = "rating-1";
+        }
+
+        // 3. Update the display
+        const ratingDisplay = document.getElementById('car-rating');
+        const textDisplay = document.getElementById('rating-text');
+
+        ratingDisplay.textContent = rating;
+        ratingDisplay.className = ratingClass; // Apply the color class
+        textDisplay.textContent = `${ratingText} (${checkedCount} av ${items.length} punkter klara)`;
+    }
+</script>
+
+</body>
+</html>
